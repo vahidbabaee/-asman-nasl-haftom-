@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آسمان نسل هفتم</title>
+</head>
+<body style="font-family:sans-serif;background:#0b1020;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0">
+<div id="loading">در حال بارگذاری آسمان نسل هفتم…</div>
+<script>
+(async () => {
+  try {
+    const parts = await Promise.all(
+      ['game/part-1.txt', 'game/part-2.txt', 'game/part-3.txt', 'game/part-4.txt', 'game/part-5.txt', 'game/part-6.txt', 'game/part-7.txt', 'game/part-8.txt'].map(async (path) => {
+        const response = await fetch(path, { cache: 'no-store' });
+        if (!response.ok) throw new Error(path + ' (' + response.status + ')');
+        return response.text();
+      })
+    );
+    document.open();
+    document.write(parts.join(''));
+    document.close();
+  } catch (error) {
+    document.getElementById('loading').textContent =
+      'خطا در بارگذاری بازی: ' + error.message;
+  }
+})();
+</script>
+</body>
+</html>
